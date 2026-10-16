@@ -1,211 +1,208 @@
-# Riset Kecil: Prediksi Harga Saham PT Vale Indonesia Tbk (INCO) Menggunakan XGBoost
+# Prediksi Harga Penutupan Saham PT Vale Indonesia Tbk (INCO) Menggunakan Model Hybrid ARIMA–XGBoost
+
+Repository ini memuat rencana riset kecil untuk memprediksi harga penutupan saham INCO satu hari perdagangan berikutnya menggunakan model hybrid ARIMA–XGBoost.
 
 ## 1. Formulasi Masalah
 
-Pergerakan harga saham sulit diprediksi karena dipengaruhi oleh berbagai faktor internal maupun eksternal. Pada perusahaan pertambangan nikel seperti PT Vale Indonesia Tbk (INCO), selain data historis saham, harga nikel dan nilai tukar USD/IDR dapat digunakan sebagai variabel eksternal yang berkaitan dengan kondisi pasar.
+Pergerakan harga saham bersifat dinamis dan dapat mengandung pola linier maupun nonlinier. Pada perusahaan pertambangan seperti PT Vale Indonesia Tbk (INCO), data historis saham dan harga nikel dapat digunakan sebagai informasi dalam pemodelan prediksi.
 
-Penelitian ini berfokus pada penerapan **XGBoost** untuk memprediksi harga penutupan saham INCO pada hari berikutnya menggunakan data historis saham, harga nikel, dan USD/IDR.
+Penelitian ini menggunakan ARIMA untuk menghasilkan prediksi awal dan XGBoost untuk mempelajari residual atau kesalahan prediksi ARIMA. Prediksi akhir hybrid merupakan penjumlahan prediksi ARIMA dan prediksi residual XGBoost.
 
-Permasalahan yang ingin dikaji adalah:
+Rumusan masalah penelitian ini adalah:
 
-1. Bagaimana penerapan XGBoost untuk memprediksi harga penutupan saham INCO?
-2. Apakah optimasi hyperparameter menggunakan **Optuna** dapat meningkatkan performa XGBoost?
-3. Apakah **feature selection** setelah optimasi hyperparameter dapat meningkatkan performa prediksi?
-
----
+1. Bagaimana menerapkan model hybrid ARIMA–XGBoost untuk memprediksi harga penutupan saham INCO satu hari perdagangan berikutnya menggunakan data historis saham dan harga nikel?
+2. Bagaimana perbandingan kinerja hybrid ARIMA–XGBoost dengan ARIMA dan XGBoost mandiri berdasarkan MAE, RMSE, MAPE, dan R²?
+3. Bagaimana membangun aplikasi berbasis web untuk memprediksi harga penutupan saham INCO menggunakan model terbaik dari hasil perbandingan ketiga model?
 
 ## 2. Research Gap
 
-Penelitian terdahulu telah menerapkan machine learning untuk prediksi harga saham dengan menggunakan data historis saham dan variabel eksternal seperti komoditas dan nilai tukar.
+Somkunwar, Pimpalkar, dan Srivastava (2024) membahas integrasi ARIMA dan XGBoost untuk prediksi saham Google menggunakan data Yahoo Finance. Penelitian tersebut menjadi acuan penggunaan gabungan metode statistik dan pembelajaran mesin pada prediksi saham.
 
-Salah satu penelitian pada saham ADRO menggunakan data historis saham, harga batu bara, dan USD/IDR dengan metode XGBoost. Penelitian tersebut memperoleh nilai MAPE sebesar 2,60% pada model XGBoost.
+Penelitian ini mengadaptasi pendekatan tersebut pada saham INCO dengan informasi tambahan harga nikel. Mekanisme hybrid diperjelas melalui pemodelan residual dengan mengacu pada penelitian Odhiambo dkk. (2024).
 
-Namun, penelitian tersebut menggunakan objek saham ADRO dan komoditas batu bara. Penelitian ini mengembangkan pendekatan tersebut pada saham **PT Vale Indonesia Tbk (INCO)** dengan menggunakan **harga nikel dan USD/IDR** sebagai variabel eksternal.
+| Aspek | Penelitian Acuan Somkunwar dkk. (2024) | Rencana Penelitian |
+|---|---|---|
+| Objek | Saham Google | Saham INCO |
+| Sumber data saham | Yahoo Finance | Investing.com |
+| Informasi nikel | Tidak dijelaskan sebagai variabel masukan | Harga nikel berjangka |
+| Mekanisme hybrid | Integrasi ARIMA dan XGBoost; mekanisme residual tidak diperinci | XGBoost memprediksi residual ARIMA |
+| Fokus evaluasi | Kinerja pendekatan terintegrasi pada objek penelitian acuan | Perbandingan ARIMA, XGBoost mandiri, dan hybrid pada periode yang sama |
 
-Selain itu, penelitian ini tidak hanya menggunakan XGBoost standar, tetapi menambahkan **optimasi hyperparameter menggunakan Optuna** dan **feature selection** untuk mengetahui pengaruh optimasi terhadap performa model.
+**Gap penelitian:**
 
-Dengan demikian, gap penelitian yang diangkat adalah:
+> Kemampuan hybrid ARIMA–XGBoost berbasis koreksi residual untuk memprediksi harga penutupan saham INCO dengan informasi harga nikel belum terjawab oleh penelitian acuan tersebut. Penelitian ini menguji apakah penggabungan model memberikan peningkatan kinerja dibandingkan kedua model mandiri.
 
-> **Belum dikaji penerapan XGBoost yang dioptimasi menggunakan Optuna dan dilanjutkan dengan feature selection untuk prediksi harga saham INCO menggunakan kombinasi data historis saham, harga nikel, dan USD/IDR pada penelitian yang menjadi acuan.**
+## 3. Tujuan Penelitian
 
----
+1. Menerapkan hybrid ARIMA–XGBoost untuk memprediksi harga penutupan saham INCO satu hari perdagangan berikutnya.
+2. Membandingkan kinerja hybrid dengan ARIMA dan XGBoost mandiri.
+3. Mengimplementasikan model terpilih dalam aplikasi berbasis web.
 
-## 3. Peluang Pengembangan
+## 4. Dataset Rencana Riset
 
-Penelitian ini memiliki peluang pengembangan pada beberapa aspek:
-
-- Menggunakan saham **INCO** sebagai objek penelitian yang berkaitan langsung dengan komoditas nikel.
-- Menggunakan **harga nikel** sebagai variabel eksternal yang relevan dengan sektor usaha INCO.
-- Menggunakan **USD/IDR** sebagai variabel makroekonomi.
-- Melakukan optimasi hyperparameter XGBoost menggunakan **Optuna**.
-- Menerapkan **feature selection** untuk mengetahui fitur yang paling berkontribusi terhadap prediksi.
-- Membandingkan XGBoost sebelum dan sesudah optimasi berdasarkan MAE, RMSE, MAPE, dan R².
-
----
-
-## 4. Rencana Topik
-
-### Judul
-
-**Prediksi Harga Saham PT Vale Indonesia Tbk (INCO) Menggunakan XGBoost dengan Optimasi Hyperparameter dan Feature Selection**
-
-### Variabel
-
-**Data input:**
-- Data historis saham INCO
-- Harga nikel
-- USD/IDR
-
-**Target:**
-- Harga penutupan saham INCO pada hari berikutnya (t+1)
-
-### Metode
-
-Tahapan penelitian yang direncanakan:
-
-1. Pengumpulan data
-2. Preprocessing data
-3. Penggabungan data berdasarkan tanggal
-4. Feature engineering
-5. Pembentukan target harga INCO t+1
-6. Pembagian data training dan testing berdasarkan urutan waktu
-7. Pemodelan XGBoost
-8. Optimasi hyperparameter menggunakan Optuna
-9. Feature selection
-10. Evaluasi model
-
-### Skenario Pengujian
-
-| Skenario | Keterangan |
+| Komponen | Keterangan |
 |---|---|
-| XGBoost | Model dasar |
-| XGBoost + Optuna | XGBoost dengan optimasi hyperparameter |
-| XGBoost + Optuna + Feature Selection | Model setelah optimasi dan seleksi fitur |
-| Naive | Baseline pembanding |
-
-### Metrik Evaluasi
-
-- MAE (Mean Absolute Error)
-- RMSE (Root Mean Square Error)
-- MAPE (Mean Absolute Percentage Error)
-- R² (Coefficient of Determination)
-
----
-
-## 5. Sumber Dataset
+| Objek penelitian | PT Vale Indonesia Tbk (INCO) |
+| Data utama | Data historis harian saham INCO |
+| Data eksternal | Harga nikel berjangka |
+| Periode | Januari 2018–Juli 2026 |
+| Target | Harga penutupan INCO satu hari perdagangan berikutnya (`t+1`) |
+| Fitur turunan | Fitur historis INCO, seperti lag, return, dan moving average |
 
 ### A. Data Historis Saham INCO
 
-**Nama sumber:** Investing.com – Historical Data PT Vale Indonesia Tbk
+- **Sumber:** Investing.com.
+- **Kolom:** Tanggal, Open, High, Low, Close, Volume, dan perubahan harga.
+- **Tautan:** [Data historis saham INCO](https://id.investing.com/equities/vale-indonesia-historical-data).
 
-**Alamat:**
+### B. Data Harga Nikel Berjangka
 
-https://id.investing.com/equities/vale-indonesia-historical-data
+- **Sumber:** Investing.com.
+- **Kolom yang digunakan:** Tanggal, Open, High, Low, Close, dan perubahan harga.
+- **Tautan:** [Data historis nikel](https://id.investing.com/commodities/nickel-historical-data).
 
-Data yang digunakan meliputi data historis harga saham seperti Open, High, Low, Close, dan Volume.
+Data digabungkan dengan memperhatikan waktu ketersediaan informasi nikel agar model tidak menggunakan informasi masa depan. Nilai nikel yang tidak tersedia dipertahankan sebagai missing value untuk ditangani oleh XGBoost.
 
----
+## 5. Metode Penelitian
 
-### B. Data Harga Nikel
+### Skenario Pemodelan
 
-**Nama sumber:** Investing.com – Historical Data Nickel
+| Model | Target dan Peran |
+|---|---|
+| ARIMA | Memprediksi harga penutupan berdasarkan seri historis Close INCO |
+| XGBoost mandiri | Memprediksi harga penutupan secara langsung menggunakan fitur saham dan nikel |
+| Hybrid ARIMA–XGBoost | Mengoreksi prediksi ARIMA menggunakan prediksi residual XGBoost |
 
-**Alamat:**
+### Mekanisme Hybrid
 
-https://id.investing.com/commodities/nickel-historical-data
+Residual dihitung sebagai selisih antara harga aktual dan prediksi ARIMA:
 
-Data harga nikel digunakan sebagai variabel eksternal yang berkaitan dengan sektor pertambangan dan pengolahan nikel.
+$$
+e_{t+1} = y_{t+1} - \hat{y}^{ARIMA}_{t+1}
+$$
 
----
+XGBoost dilatih untuk memprediksi residual menggunakan informasi yang tersedia pada waktu prediksi. Prediksi akhir dihitung sebagai:
 
-### C. Data USD/IDR
+$$
+\hat{y}^{Hybrid}_{t+1}
+=
+\hat{y}^{ARIMA}_{t+1}
++
+\hat{e}^{XGBoost}_{t+1}
+$$
 
-**Nama sumber:** Investing.com – USD/IDR Historical Data
+### Tahapan Penelitian
 
-**Alamat:**
+1. Mengumpulkan data historis INCO dan harga nikel.
+2. Melakukan preprocessing setiap sumber secara terpisah.
+3. Menggabungkan data berdasarkan waktu ketersediaan informasi.
+4. Membentuk fitur historis dan target harga penutupan `t+1`.
+5. Membagi data secara kronologis menjadi data latih, validasi, dan uji.
+6. Menguji stasioneritas Close INCO pada data latih menggunakan ADF untuk membantu menentukan kebutuhan differencing ARIMA.
+7. Melatih ARIMA dan membentuk residual untuk pelatihan XGBoost.
+8. Melatih XGBoost mandiri dan XGBoost pemodel residual.
+9. Membandingkan hasil prediksi ketiga model.
+10. Mengimplementasikan model terpilih dalam aplikasi berbasis web.
 
-https://id.investing.com/currencies/usd-idr-historical-data
+Penelitian ini tidak menggunakan Optuna, seleksi fitur, maupun variabel USD/IDR.
 
-Data USD/IDR digunakan sebagai variabel eksternal berupa nilai tukar.
+## 6. Research Mind Map
 
----
+```mermaid
+mindmap
+  root((Prediksi Close INCO<br/>Hybrid ARIMA–XGBoost))
+    Masalah penelitian
+      Harga saham berfluktuasi
+      Pola linier dan nonlinier
+      Kebutuhan prediksi berbasis data
+    Dataset
+      Historis saham INCO
+      Harga nikel berjangka
+      Januari 2018–Juli 2026
+    Research gap
+      Pengujian pada INCO dan nikel
+      Manfaat koreksi residual
+      Perbandingan model mandiri dan hybrid
+    Persiapan data
+      Preprocessing terpisah
+      Merge berdasarkan ketersediaan informasi
+      Feature engineering
+      Split kronologis
+    Metode
+      ADF pada data latih untuk ARIMA
+      ARIMA
+      XGBoost mandiri
+      Hybrid dengan koreksi residual
+    Evaluasi
+      MAE
+      RMSE
+      MAPE
+      R²
+    Luaran
+      Prediksi satu hari perdagangan berikutnya
+      Perbandingan kinerja model
+      Aplikasi berbasis web
+```
 
-## 6. Referensi Jurnal
+## 7. Referensi Utama
 
-### Referensi 1 – Pemilihan XGBoost
+### 1. Integrasi ARIMA dan XGBoost untuk Prediksi Saham
 
-Suprihadi, E., Danila, N., & Ali, Z. (2025).
+Somkunwar, R. K., Pimpalkar, A., & Srivastava, V. (2024).
 
-**"Enhancing financial product forecasting accuracy using EMD and feature selection with ensemble models."**
+**A Novel Approach for Accurate Stock Market Forecasting by Integrating ARIMA and XGBoost.**
 
-Journal of Open Innovation: Technology, Market, and Complexity, 11(2), 100531.
+*2024 IEEE International Students’ Conference on Electrical, Electronics and Computer Science (SCEECS).*
 
-DOI:
-https://doi.org/10.1016/j.joitmc.2025.100531
+[DOI: 10.1109/SCEECS61402.2024.10481891](https://doi.org/10.1109/SCEECS61402.2024.10481891)
 
-Penelitian ini membandingkan beberapa model ensemble, yaitu Random Forest, XGBoost, LightGBM, AdaBoost, CatBoost, Bagging, dan ExtraTrees. Hasil penelitian menunjukkan bahwa kombinasi EMD dan RFE meningkatkan performa prediksi dan **XGBoost memberikan hasil terbaik**. 
+**Peran:** Acuan pendekatan integrasi ARIMA dan XGBoost untuk prediksi saham. Publikasi ini merupakan paper prosiding konferensi.
 
-Sumber jurnal:
-https://www.sciencedirect.com/science/article/pii/S2199853125000666
+### 2. Hybrid Berbasis Pemodelan Residual
 
----
+Odhiambo, S. O., Cornelious, N. O., & Waititu, H. (2024).
 
-### Referensi 2 – Feature Selection pada Prediksi Saham
+**Developing a Hybrid ARIMA-XGBOOST Model for Analysing Mobile Money Transaction Data in Kenya.**
 
-Gunawan, G., Andriani, W., Anandianskha, S., Murtopo, A. A., Nugroho, B. I., & Naja, N. N. P. W. (2024).
+*Asian Journal of Probability and Statistics, 26*(10), 108–126.
 
-**"Optimization Selection on Deep Learning Algorithm for Stock Price Prediction in Indonesia Companies."**
+[DOI: 10.9734/ajpas/2024/v26i10662](https://doi.org/10.9734/ajpas/2024/v26i10662)
 
-Scientific Journal of Informatics, 11(1), 61–68.
+**Peran:** Acuan mekanisme XGBoost untuk mempelajari residual ARIMA. Objek penelitian tersebut berbeda dari saham.
 
-DOI:
-https://doi.org/10.15294/sji.v11i1.47935
+## 8. Rencana Evaluation Metrics
 
-Penelitian ini membahas penggunaan **input variable selection** pada prediksi harga saham perusahaan Indonesia. Penelitian tersebut menunjukkan bahwa pemilihan kombinasi variabel dapat digunakan untuk memperoleh performa prediksi yang lebih optimal.
+Evaluasi menggunakan metrik regresi karena target penelitian berupa nilai harga penutupan.
 
-Sumber jurnal:
-https://journal.unnes.ac.id/nju/sji/article/view/47935
+| Metrik | Tujuan Pengukuran | Kriteria |
+|---|---|---|
+| MAE | Mengukur rata-rata kesalahan absolut dalam rupiah | Lebih kecil lebih baik |
+| RMSE | Mengukur kesalahan dengan penalti lebih besar terhadap kesalahan besar | Lebih kecil lebih baik |
+| MAPE | Mengukur rata-rata kesalahan absolut dalam persentase | Lebih kecil lebih baik |
+| R² | Mengukur kesesuaian prediksi terhadap variasi harga aktual | Lebih mendekati 1 lebih baik |
 
----
+RMSE digunakan sebagai metrik utama. MAE, MAPE, dan R² digunakan sebagai metrik pendukung. Data validasi digunakan untuk pemilihan konfigurasi, sedangkan data uji digunakan untuk evaluasi akhir.
 
-## 7. Posisi Penelitian
+### Rencana Tabel Evaluasi
 
-Penelitian terdahulu menunjukkan bahwa XGBoost dapat digunakan untuk melakukan prediksi pada data finansial dan performanya dapat ditingkatkan melalui teknik preprocessing maupun feature selection.
+| Subset | Model | MAE | RMSE | MAPE (%) | R² |
+|---|---|---:|---:|---:|---:|
+| Validasi | ARIMA | — | — | — | — |
+| Validasi | XGBoost mandiri | — | — | — | — |
+| Validasi | Hybrid ARIMA–XGBoost | — | — | — | — |
+| Uji | ARIMA | — | — | — | — |
+| Uji | XGBoost mandiri | — | — | — | — |
+| Uji | Hybrid ARIMA–XGBoost | — | — | — | — |
 
-Penelitian ini mengambil pengembangan pada objek **INCO** dengan menggunakan kombinasi:
+### Rencana Visualisasi
 
-**Data historis INCO + Harga Nikel + USD/IDR**
+- Grafik harga aktual dan prediksi pada tanggal target yang sama.
+- Grafik kesalahan prediksi.
+- Grafik perbandingan metrik ketiga model.
+- Tabel prediksi harga penutupan satu hari perdagangan berikutnya.
 
-Kemudian model dikembangkan melalui:
+Prediksi di luar periode dataset ditampilkan secara terpisah dan baru dapat dievaluasi setelah harga aktual tersedia.
 
-**XGBoost → Optuna → Feature Selection**
+## 9. Proposal Skripsi
 
-Sehingga penelitian tidak hanya menguji kemampuan XGBoost dalam melakukan prediksi, tetapi juga mengevaluasi pengaruh optimasi hyperparameter dan pemilihan fitur terhadap hasil prediksi.
-
----
-
-## 8. Alur Penelitian
-
-```text
-Data Historis INCO
-        +
-    Harga Nikel
-        +
-      USD/IDR
-        ↓
-   Preprocessing
-        ↓
- Feature Engineering
-        ↓
- Pembentukan Target
-      INCO t+1
-        ↓
-   XGBoost Dasar
-        ↓
-   Optimasi Optuna
-        ↓
-   Feature Selection
-        ↓
-     Evaluasi
-        ↓
- MAE | RMSE | MAPE | R²
+📄 [Buka Proposal Skripsi] https://1drv.ms/w/c/7ea25604335cdd0e/IQBW3NWNzXWERZOmHOPyYCCYAQxGGaWaPGFOmeuTR1XFHVM?e=nI8sh6
